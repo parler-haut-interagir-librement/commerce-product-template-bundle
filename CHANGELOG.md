@@ -1,8 +1,27 @@
 # Changelog
 
+[Français](CHANGELOG.fr.md)
+
 All notable changes to `phil/commerce-product-template-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
+
+## 0.1.4-alpha - 2026-12-08
+
+### Changed
+
+- `DirectoryImageStore`, and with it `DirectoryProductionStore`, writes through `symfony/filesystem`, now required: the
+  temporary file takes its mode, then replaces the image, a symbolic link in its place included. A failure is the same
+  `RuntimeException`, carrying Symfony's `IOException`.
+
+### Security
+
+- The temporary file of an image was created with the process's default mode, so another account could read its bytes
+  before they took the configured mode: it is created readable by its owner only.
+- Requires `phil/commerce-bundle` 0.5.5-alpha, whose payment webhook refuses a body declared too long before reading it,
+  and whose messages no longer copy a client address; earlier versions are no longer accepted.
+- Requires `phil/commerce-catalog-bundle` 0.1.4-alpha, which no longer accepts the versions of `phil/commerce-bundle`
+  before its security fix; earlier versions are no longer accepted.
 
 ## 0.1.3-alpha - 2026-12-01
 
