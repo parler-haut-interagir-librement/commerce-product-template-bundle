@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=01e6ad82bcff3f2ab2093d6cac0449921e0ee9184b4766d3f50cb8c13ed71c07 -->
+<!-- phil-dev source-sha256=cf00db3f1583649b0540ab4064cbabf3ca6040bb6c63fb232c9b4c4c7dc96f3d -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -7,9 +7,23 @@ Tous les changements notables de `phil/commerce-product-template-bundle` sont co
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
 
-## Non publié
+## 0.1.5-alpha - 2026-12-16
 
-La prochaine version est la 0.1.4-alpha.
+### Modifié
+
+- Exige `phil/commerce-catalog-bundle` 0.2, `phil/ddd-bundle` 0.4 et `phil/money` 0.2, les versions mineures publiées le
+  2026-12-15, et aucune plus ancienne.
+
+### Sécurité
+
+- Exige `phil/commerce-bundle` 0.5.8-alpha, sa dernière version de sécurité ; les versions antérieures ne sont plus
+  acceptées.
+- Exige `phil/ddd-bundle` 0.4.1-alpha, sa dernière version de sécurité ; les versions antérieures ne sont plus
+  acceptées.
+- Exige `phil/commerce-catalog-bundle` 0.2.1-alpha, sa dernière version de sécurité ; les versions antérieures ne sont
+  plus acceptées.
+
+## 0.1.4-alpha - 2026-12-08
 
 ### Modifié
 
