@@ -25,10 +25,11 @@
         "php": ">=8.5",
         "ext-sodium": "*",
         "doctrine/orm": "^3.8",
-        "phil/commerce-bundle": "^0.5.8@dev",
-        "phil/commerce-catalog-bundle": "^0.2.1@dev",
+        "phil/commerce-bundle": "^0.6@dev",
+        "phil/commerce-catalog-bundle": "^0.3@dev",
         "phil/commerce-product-template": "^0.1@dev",
-        "phil/ddd-bundle": "^0.4.1@dev",
+        "phil/ddd": "^0.1@dev",
+        "phil/ddd-bundle": "^0.5@dev",
         "phil/money": "^0.2@dev",
         "phil/print-compositor": "^0.1@dev",
         "symfony/config": "^8.2",
@@ -65,7 +66,7 @@
     },
     "extra": {
         "branch-alias": {
-            "dev-main": "0.1.x-dev"
+            "dev-main": "0.2.x-dev"
         }
     }
 }
