@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=eb2f2883a8d0a48b3b279294a71e30ced955445b19c1e2ae12fbd8e55f44dbc3 -->
+<!-- phil-dev source-sha256=932a92eee386769e2c58a3b0b96660a5005ea06a7e9863b76e3fe684224c647b -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,21 @@
 Tous les changements notables de `phil/commerce-product-template-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.2.1-alpha - 2026-12-26
+
+### Sécurité
+
+- Une cellule CSV qui commence par un saut de ligne, ou par l'un des signes `=`, `+`, `-` et `@` en pleine largeur,
+  que certains tableurs lisent comme ceux de l'ASCII, est écrite après une apostrophe elle aussi : elle pouvait
+  s'exécuter comme une formule.
+
+### Modifié
+
+- Accepte `phil/commerce-bundle` 0.7, la version mineure qu'ouvre sa branche principale, ainsi que 0.6.
+- Exige au moins `phil/commerce-catalog-bundle` 0.3.2-alpha, sa dernière version de sécurité ; les versions antérieures,
+  qui acceptent un `phil/redirects-bundle` dont l'export CSV pouvait exécuter une cellule comme une formule, ne sont
+  plus acceptées.
 
 ## 0.2.0-alpha - 2026-12-18
 

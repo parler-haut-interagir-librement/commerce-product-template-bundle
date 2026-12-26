@@ -6,6 +6,19 @@ All notable changes to `phil/commerce-product-template-bundle` will be documente
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.2.1-alpha - 2026-12-26
+
+### Security
+
+- A CSV cell that starts with a line feed, or with one of the signs `=`, `+`, `-` and `@` in full width, which some
+  spreadsheets read as the ASCII ones, is written after an apostrophe too: it could run as a formula.
+
+### Changed
+
+- Accepts `phil/commerce-bundle` 0.7, the minor version its main branch opens, as well as 0.6.
+- Requires `phil/commerce-catalog-bundle` 0.3.2-alpha, its latest security release, at least; earlier versions, which
+  accept a `phil/redirects-bundle` whose CSV export could run a cell as a formula, are no longer accepted.
+
 ## 0.2.0-alpha - 2026-12-18
 
 ### Changed
