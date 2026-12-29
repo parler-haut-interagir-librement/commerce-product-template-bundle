@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=932a92eee386769e2c58a3b0b96660a5005ea06a7e9863b76e3fe684224c647b -->
+<!-- phil-dev source-sha256=da3d02b6e7bac54acf6690102747b0a0514fcf436366f783c9e5c19fc055bc56 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,34 @@
 Tous les changements notables de `phil/commerce-product-template-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.2.2-alpha - 2026-12-29
+
+**À la mise à niveau** : sur MySQL et MariaDB, listez les lignes que l'ancienne collation avait confondues, puis
+exécutez la migration que le prochain `doctrine:migrations:diff` écrit, qui amène les codes, les identifiants des
+groupes et les UGS à `utf8mb4_bin` et garde chaque ligne. Cette version corrective la demande comme le ferait une
+mineure. Voir [Mise à niveau vers la 0.2.2](doc/fr/installation.md#mise-à-niveau-vers-la-022). Sur PostgreSQL et SQLite,
+il n'y a rien à exécuter.
+
+### Sécurité
+
+- **Migration.** Sur MariaDB, le motif `naq001`, le gabarit `UNISEX` ou le membre `naq001-m` n'est plus trouvé pour
+  `NAQ001`, `unisex` ou `NAQ001-M` : `BinaryKeysListener` donne aux codes, aux identifiants des groupes et aux UGS des
+  quatre tables la collation `utf8mb4_bin`, sur MySQL aussi.
+- Demande `phil/commerce-bundle` 0.8, et n'accepte plus les versions antérieures, où MySQL et MariaDB prenaient l'une pour
+  l'autre deux commandes dont les numéros diffèrent par la casse. Exécutez sa migration sur MySQL et MariaDB.
+- Demande `phil/commerce-catalog-bundle` 0.4, et n'accepte plus les versions antérieures, où, sur MySQL et MariaDB,
+  l'exemplaire communautaire de `Ann` était pris pour celui de `ann`. Exécutez sa migration sur MySQL et MariaDB.
+
+### Corrigé
+
+- Les tables peuvent être créées sur MySQL, qui refusait la valeur par défaut de la colonne JSON `print_layout` (erreur
+  1101) : `DesignJsonDefaultListener` l'y laisse de côté. MariaDB, PostgreSQL et SQLite la gardent.
+
+### Modifié
+
+- `doctrine/dbal` est demandé par son nom : les écouteurs lisent la plateforme de la connexion.
+- Accepte `phil/ddd-bundle` 0.6, la version mineure qu'ouvre sa branche principale, ainsi que 0.5.
 
 ## 0.2.1-alpha - 2026-12-26
 
