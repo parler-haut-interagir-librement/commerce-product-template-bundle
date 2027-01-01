@@ -6,6 +6,13 @@ All notable changes to `phil/commerce-product-template-bundle` will be documente
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.2.3-alpha - 2027-01-01
+
+### Changed
+
+- Accepts `phil/ddd-bundle` 0.7, the minor version its main branch opens, as well as 0.5 and 0.6.
+- Accepts `phil/commerce-bundle` 0.9, the minor version its main branch opens, as well as 0.8.
+
 ## 0.2.2-alpha - 2026-12-29
 
 **When upgrading**: on MySQL and MariaDB, list the rows the old collation had confused, then run the migration that
